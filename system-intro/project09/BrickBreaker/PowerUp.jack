@@ -1,0 +1,91 @@
+class PowerUp {
+    field int x, y, width, height, type;
+    field boolean alive;
+
+    constructor PowerUp new() {
+        let alive = false;
+        let x = 0;
+        let y = 0;
+        let width = 8;
+        let height = 8;
+        let type = 1;
+        return this;
+    }
+
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+
+    method boolean isAlive() {
+        return alive;
+    }
+
+    method int getType() {
+        return type;
+    }
+
+    method void spawn(int Ax, int Ay, int Atype) {
+        let x = Ax;
+        let y = Ay;
+        let type = Atype;
+        let alive = true;
+        if (type = 1) {
+            let width = 12;
+            let height = 6;
+        } else {
+            if (type = 2) {
+                let width = 6;
+                let height = 6;
+            } else {
+                let width = 4;
+                let height = 10;
+            }
+        }
+        do show();
+        return;
+    }
+
+    method void deactivate() {
+        if (alive) {
+            do hide();
+            let alive = false;
+        }
+        return;
+    }
+
+    method void show() {
+        do Screen.setColor(true);
+        do draw();
+        return;
+    }
+
+    method void hide() {
+        do Screen.setColor(false);
+        do draw();
+        return;
+    }
+
+    method void draw() {
+        do Screen.drawRectangle(x, y, x + width, y + height);
+        return;
+    }
+
+    method void move() {
+        if (~alive) {
+            return;
+        }
+        do hide();
+        let y = y + 3;
+        if (y > 226) {
+            let alive = false;
+            return;
+        }
+        do show();
+        return;
+    }
+
+    method boolean collides(int left, int right, int top, int bottom) {
+        return alive & (right > x) & (left < (x + width)) & (bottom > y) & (top < (y + height));
+    }
+}

@@ -63,10 +63,19 @@ class Paddle {
         return y + height;
     }
 
-    /** Sets the paddle's width. */
+    method int getWidth() {
+        return width;
+    }
+
     method void setWidth(int Awidth) {
         do hide();
         let width = Awidth;
+        if ((x + width) > 511) {
+            let x = 511 - width;
+        }
+        if (x < 0) {
+            let x = 0;
+        }
         do show();
         return;
     }

@@ -12,6 +12,11 @@ class BrickBreakerGame {
     field boolean launched;
     field boolean lastHitPaddle;
     field Brick lastHitBrick;
+    field PowerUp powerUp;
+    field Laser laser1, laser2;
+    field int expandTicks, slowTicks, laserTicks;
+    field int nextType, destroyedCount;
+    field int basePaddleWidth;
 
     constructor BrickBreakerGame new() {
         do Screen.clearScreen();
@@ -31,6 +36,15 @@ class BrickBreakerGame {
         let launched = false;
         let lastHitPaddle = false;
         let lastHitBrick = null;
+        let powerUp = PowerUp.new();
+        let laser1 = Laser.new();
+        let laser2 = Laser.new();
+        let expandTicks = 0;
+        let slowTicks = 0;
+        let laserTicks = 0;
+        let nextType = 1;
+        let destroyedCount = 0;
+        let basePaddleWidth = 50;
         return this;
     }
 
@@ -39,6 +53,9 @@ class BrickBreakerGame {
         var Brick b;
         do paddle.dispose();
         do ball.dispose();
+        do powerUp.dispose();
+        do laser1.dispose();
+        do laser2.dispose();
         let i = 0;
         while (i < brickCount) {
             let b = bricks[i];
@@ -109,6 +126,7 @@ class BrickBreakerGame {
                 } else {
                     do stickBall();
                 }
+                do stepEffects();
                 do Sys.wait(25);
             }
             if (key = 130) {
@@ -118,7 +136,11 @@ class BrickBreakerGame {
                     do paddle.setDirection(2);
                 } else {
                     if ((key = 131) | (key = 32)) {
-                        do launch();
+                        if (launched) {
+                            do fireLasers();
+                        } else {
+                            do launch();
+                        }
                     } else {
                         if ((key = 140) | (key = 81)) {
                             let exit = true;
@@ -134,6 +156,7 @@ class BrickBreakerGame {
                 } else {
                     do stickBall();
                 }
+                do stepEffects();
                 do Sys.wait(25);
             }
             do paddle.setDirection(0);
@@ -264,6 +287,7 @@ class BrickBreakerGame {
                                 let lastWall = 0;
                                 let lastHitBrick = null;
                                 let lastHitPaddle = false;
+                                do clearEffects();
                                 do stickBall();
                             }
                         } else {
@@ -297,10 +321,128 @@ class BrickBreakerGame {
         do Output.printInt(score);
         if (destroyed) {
             let bricksLeft = bricksLeft - 1;
+            let destroyedCount = destroyedCount + 1;
+            if (~powerUp.isAlive()) {
+                if ((destroyedCount / 2) * 2 = destroyedCount) {
+                    do powerUp.spawn(b.getLeft() + 19, b.getBottom() + 1, nextType);
+                    let nextType = nextType + 1;
+                    if (nextType > 3) {
+                        let nextType = 1;
+                    }
+                }
+            }
             if (bricksLeft = 0) {
                 let exit = true;
             }
         }
+        return;
+    }
+
+    method void stepEffects() {
+        do tickTimers();
+        do movePowerUp();
+        do stepLaser(laser1);
+        do stepLaser(laser2);
+        return;
+    }
+
+    method void tickTimers() {
+        if (expandTicks > 0) {
+            let expandTicks = expandTicks - 1;
+            if (expandTicks = 0) {
+                do paddle.setWidth(basePaddleWidth);
+            }
+        }
+        if (slowTicks > 0) {
+            let slowTicks = slowTicks - 1;
+            if (slowTicks = 0) {
+                do ball.setStep(4);
+            }
+        }
+        if (laserTicks > 0) {
+            let laserTicks = laserTicks - 1;
+        }
+        return;
+    }
+
+    method void movePowerUp() {
+        if (~powerUp.isAlive()) {
+            return;
+        }
+        do powerUp.move();
+        if (powerUp.collides(paddle.getLeft(), paddle.getRight(), paddle.getTop(), paddle.getBottom())) {
+            do applyPowerUp(powerUp.getType());
+            do powerUp.deactivate();
+        }
+        do paddle.show();
+        return;
+    }
+
+    method void applyPowerUp(int type) {
+        if (type = 1) {
+            let expandTicks = 100;
+            do paddle.setWidth(80);
+        } else {
+            if (type = 2) {
+                let slowTicks = 100;
+                do ball.setStep(2);
+            } else {
+                let laserTicks = 100;
+            }
+        }
+        return;
+    }
+
+    method void fireLasers() {
+        if (laserTicks = 0) {
+            return;
+        }
+        if (~laser1.isAlive()) {
+            do laser1.fire(paddle.getLeft() + 2, paddle.getTop() - 8);
+        }
+        if (~laser2.isAlive()) {
+            do laser2.fire(paddle.getRight() - 3, paddle.getTop() - 8);
+        }
+        return;
+    }
+
+    method void stepLaser(Laser laser) {
+        var int i;
+        var Brick b;
+        var boolean hit;
+        if (~laser.isAlive()) {
+            return;
+        }
+        do laser.move();
+        if (~laser.isAlive()) {
+            return;
+        }
+        let hit = false;
+        let i = 0;
+        while ((i < brickCount) & (~hit)) {
+            let b = bricks[i];
+            if (b.collides(laser.getLeft(), laser.getRight(), laser.getTop(), laser.getBottom())) {
+                let hit = true;
+                do removeBrick(b);
+                do laser.deactivate();
+                if (b.isAlive()) {
+                    do b.show();
+                }
+            }
+            let i = i + 1;
+        }
+        return;
+    }
+
+    method void clearEffects() {
+        let expandTicks = 0;
+        let slowTicks = 0;
+        let laserTicks = 0;
+        do powerUp.deactivate();
+        do laser1.deactivate();
+        do laser2.deactivate();
+        do paddle.setWidth(basePaddleWidth);
+        do ball.setStep(4);
         return;
     }
 }

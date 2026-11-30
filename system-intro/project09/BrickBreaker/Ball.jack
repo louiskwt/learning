@@ -18,6 +18,7 @@ class Ball {
     field int leftWall, rightWall, topWall, bottomWall;  // wall locations
    
     field int wall;   // last wall that the ball was bounced off of
+    field int step;
 
     /** Constructs a new ball with the given initial location and wall locations. */
     constructor Ball new(int Ax, int Ay,
@@ -29,6 +30,7 @@ class Ball {
 	    let topWall = AtopWall; 
 	    let bottomWall = AbottomWall - 6;  // -6 for ball size
 	    let wall = 0;
+        let step = 4;
         do show();
         return this;
     }
@@ -102,6 +104,11 @@ class Ball {
 
     method boolean movingUp() {
         return ~movingDown();
+    }
+
+    method void setStep(int Astep) {
+        let step = Astep;
+        return;
     }
 
     method void setPosition(int Ax, int Ay) {
@@ -226,22 +233,22 @@ class Ball {
             let d = d + diagonalD;
 
             if (positivey) {
-                if (invert) { let x = x + 4; }
-                else { let y = y + 4; }
+                if (invert) { let x = x + step; }
+                else { let y = y + step; }
             }
             else {
-                if (invert) { let x = x - 4; }
-                else { let y = y - 4; }
+                if (invert) { let x = x - step; }
+                else { let y = y - step; }
             }
 	    }
 
         if (positivex) {
-            if (invert) { let y = y + 4; }
-            else { let x = x + 4; }
+            if (invert) { let y = y + step; }
+            else { let x = x + step; }
 	    }
 	    else {
-            if (invert) { let y = y - 4; }
-            else { let x = x - 4; }
+            if (invert) { let y = y - step; }
+            else { let x = x - step; }
 	    }
 
 	    if (~(x > leftWall)) {
