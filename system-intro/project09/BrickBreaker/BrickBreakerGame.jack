@@ -162,11 +162,7 @@ class BrickBreakerGame {
             do paddle.setDirection(0);
         }
         do Output.moveCursor(10, 20);
-        if (bricksLeft = 0) {
-            do Output.printString("You Win");
-        } else {
-            do Output.printString("Game Over");
-        }
+        do Output.printString("Game Over");
         return;
     }
 
@@ -331,9 +327,6 @@ class BrickBreakerGame {
                     }
                 }
             }
-            if (bricksLeft = 0) {
-                let exit = true;
-            }
         }
         return;
     }
@@ -343,6 +336,29 @@ class BrickBreakerGame {
         do movePowerUp();
         do stepLaser(laser1);
         do stepLaser(laser2);
+        if (bricksLeft = 0) {
+            do nextLevel();
+        }
+        return;
+    }
+
+    method void nextLevel() {
+        var int i;
+        var Brick b;
+        let i = 0;
+        while (i < brickCount) {
+            let b = bricks[i];
+            do b.dispose();
+            let i = i + 1;
+        }
+        do bricks.dispose();
+        do createBricks();
+        do clearEffects();
+        let launched = false;
+        let lastWall = 0;
+        let lastHitBrick = null;
+        let lastHitPaddle = false;
+        do stickBall();
         return;
     }
 
