@@ -14,6 +14,7 @@ class JacKTokenizer():
         self.token_index = 0
         self.input_lines = []
         self.tokens = []
+        self.current_token_type = None
         self.load_file(file)
         self.load_token()
 
@@ -39,8 +40,9 @@ class JacKTokenizer():
             if sym in s:
                 before, match, after = s.partition(sym)
                 # Filter out empty strings (e.g., if symbol is at the start or end)
-                [self.tokens.append(part) for part in (before, match, after) if part]
+                [self.split_by_symbol(part) for part in (before, match, after) if part]
                 return
+        
         self.tokens.append(s)
 
     def load_token(self) -> None:
@@ -56,9 +58,9 @@ class JacKTokenizer():
 
 
     def advance(self) -> None:
-        self.current_line = self.input_lines[self.input_index]
+        self.current_token = self.tokens[self.token_index]
         self.current_token_type = self.token_type()
-        self.input_index += 1
+        self.token_index += 1
 
     def is_keyword(self) -> bool:
         try:
@@ -79,19 +81,19 @@ class JacKTokenizer():
             return False
         return bool(re.fullmatch(pattern, self.current_token))
     
-    def token_type(self) -> TokenType:
+    def token_type(self) -> str:
         if self.is_keyword():
-            return TokenType.KEYWORD
+            return TokenType.KEYWORD.value
         elif self.is_valid_int():
             # if self.current_token and 0 <= int(self.current_token) <= 32767:
             #     raise ValueError("INT_CONST is out of range")
-            return TokenType.INT_CONST
+            return TokenType.INT_CONST.value
         elif self.current_token in SYMBOLS:
-            return TokenType.SYMBOL
+            return TokenType.SYMBOL.value
         elif self.current_token and re.fullmatch(STR_CONST_PATTERN, self.current_token):
-            return TokenType.STRING_CONST
+            return TokenType.STRING_CONST.value
         elif self.is_valid_identifier():
-            return TokenType.IDENTIFIER
+            return TokenType.IDENTIFIER.value
         else:
             raise ValueError("Unidentifiable Token Type.")
         
