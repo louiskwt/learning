@@ -1,11 +1,11 @@
 from enum import Enum 
 
 class TokenType(Enum):
-    KEYWORD = "KEYWORD" 
-    SYMBOL = "SYMBOL"
-    IDENTIFIER = "IDENTIFIER"
-    INT_CONST = "INT_CONST"
-    STRING_CONST = "STRING_CONST"
+    KEYWORD = "keyword" 
+    SYMBOL = "symbol"
+    IDENTIFIER = "identifier"
+    INT_CONST = "integerConstant"
+    STRING_CONST = "stringConstant"
 
 class Keyword(Enum):
     CLASS       = "class"
