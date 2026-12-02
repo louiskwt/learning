@@ -68,6 +68,10 @@ class JacKTokenizer():
 
 
     def advance(self) -> None:
+        if self.token_index >= len(self.tokens):
+            self.current_token = None
+            self.current_token_type = None
+            return
         self.current_token = self.tokens[self.token_index]
         self.current_token_type = self.token_type()
         self.token_index += 1
@@ -130,4 +134,6 @@ class JacKTokenizer():
         if not self.current_token:
             return ""
         return self.current_token[1:len(self.current_token) - 1]
-    
+
+    def lookahead(self) -> str | None:
+        return self.tokens[self.token_index] if self.token_index < len(self.tokens) else None
