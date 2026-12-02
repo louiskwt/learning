@@ -10,7 +10,7 @@ dir=$1
 failed=0
 found=0
 
-for generated in "$dir"/test_*T.xml; do
+for generated in "$dir"/test_*.xml; do
   [ -e "$generated" ] || continue
   found=1
   expected="$(dirname "$generated")/$(basename "$generated" | sed 's/^test_//')"
@@ -29,8 +29,9 @@ for generated in "$dir"/test_*T.xml; do
   fi
 done
 
+
 if [ "$found" -eq 0 ]; then
-  echo "No test_*T.xml in $dir"
+  echo "No test_*.xml in $dir"
   exit 1
 fi
 
