@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 import sys
 from pathlib import Path
+from ast_nodes import TokenType
 from compliation_engine import XML_EXT, ACCEPTED_EXT
 from jack_tokenizer import JacKTokenizer
 
@@ -20,9 +21,13 @@ def generate_tokens_xml(parent_path: Path, file: Path) -> None:
     with open(output_file_path, "w") as o:
         o.write("<tokens>\n")
         tokenizer = JacKTokenizer(file)
+
         while tokenizer.has_more_token():
             tokenizer.advance()
-            o.write(f"<{tokenizer.current_token_type}> {format_token(tokenizer.current_token)} </{tokenizer.current_token_type}>\n")
+            formatted_token = format_token(tokenizer.current_token)
+            if tokenizer.current_token_type == TokenType.STRING_CONST.value:
+                formatted_token = tokenizer.string_val()
+            o.write(f"<{tokenizer.current_token_type}> {formatted_token} </{tokenizer.current_token_type}>\n")
 
         o.write("</tokens>\n")
 
