@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 from ast_nodes import TokenType
-from compliation_engine import XML_EXT, ACCEPTED_EXT
+from compilation_engine import XML_EXT, ACCEPTED_EXT, JackCompiler
 from jack_tokenizer import JacKTokenizer
 
 def format_token(str):
@@ -31,6 +31,11 @@ def generate_tokens_xml(parent_path: Path, file: Path) -> None:
 
         o.write("</tokens>\n")
 
+
+def generate_parse_xml(file: Path) -> None:
+    compiler = JackCompiler(file)
+    compiler.compileClass()
+
 if len(sys.argv) != 2:
     print("Usage: jack_analyzer.py <file_name | file_dir>")
     sys.exit(1)
@@ -49,9 +54,10 @@ if __name__ == "__main__":
             files = [f for f in target.iterdir() if f.is_file() and f.suffix == ACCEPTED_EXT]
             for f in files:
                 generate_tokens_xml(f.parent, f)
+                generate_parse_xml(f)
         elif ACCEPTED_EXT in target.name:
-            print(f"{target.parent}")
             generate_tokens_xml(target.parent, target)
+            generate_parse_xml(target)
         else:
             raise ValueError(f"Target file must have {ACCEPTED_EXT} extenstion")
         
