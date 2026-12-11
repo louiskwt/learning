@@ -1,0 +1,171 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/12/Screen.jack
+/**
+ * A library of functions for displaying graphics on the screen.
+ * The Hack physical screen consists of 512 rows (indexed 0..511, top to bottom)
+ * of 256 pixels each (indexed 0..255, left to right). The top left pixel on 
+ * the screen is indexed (0,0).
+ */
+class Screen {
+
+    static boolean color;
+    static Array twoToThePower;
+
+    /** Initializes the Screen. */
+    function void init() {
+        var int i, pow;
+        let color = true;
+        let twoToThePower = Array.new(16);
+        let i = 0;
+        let pow = 1;
+        while (i < 16) {
+            let twoToThePower[i] = pow;
+            let pow = pow + pow;
+            let i = i + 1;
+        }
+        return;
+    }
+
+    /** Erases the entire screen. */
+    function void clearScreen() {
+        var int addr;
+        let addr = 16384;
+        while (~(addr > 24675)) {
+            do Memory.poke(addr, 0);
+            let addr = addr + 1;
+        }
+        return;
+    }
+
+    /** Sets the current color, to be used for all subsequent drawXXX commands.
+     *  Black is represented by true, white by false. */
+    function void setColor(boolean b) {
+        let color = b;
+        return;
+    }
+
+    /** Draws the (x,y) pixel, using the current color. */
+    function void drawPixel(int x, int y) {
+        var int addr, mask, rem;
+        let addr = 16384 + (32 * y) + (x / 16);
+        let rem = x - ((x / 16) * 16);
+        let mask = twoToThePower[rem];
+        if (color) {
+            do Memory.poke(addr, Memory.peek(addr) | mask);
+        } else {
+            do Memory.poke(addr, Memory.peek(addr) & (~mask));
+        }
+        return;
+    }
+
+    /** Draws a line from pixel (x1,y1) to pixel (x2,y2), using the current color. */
+    function void drawLine(int x1, int y1, int x2, int y2) {
+        var int dx, dy, sx, sy, x, y, diff, twoDy, twoDx, step;
+
+        if (y1 = y2) {
+            let x = Math.min(x1, x2);
+            let dx = Math.max(x1, x2);
+            while (~(x > dx)) {
+                do Screen.drawPixel(x, y1);
+                let x = x + 1;
+            }
+            return;
+        }
+
+        if (x1 = x2) {
+            let y = Math.min(y1, y2);
+            let dy = Math.max(y1, y2);
+            while (~(y > dy)) {
+                do Screen.drawPixel(x1, y);
+                let y = y + 1;
+            }
+            return;
+        }
+
+        let dx = Math.abs(x2 - x1);
+        let dy = Math.abs(y2 - y1);
+
+        if (x1 < x2) {
+            let sx = 1;
+        } else {
+            let sx = -1;
+        }
+
+        if (y1 < y2) {
+            let sy = 1;
+        } else {
+            let sy = -1;
+        }
+
+        let x = x1;
+        let y = y1;
+        let diff = 0;
+        let twoDy = dy + dy;
+        let twoDx = dx + dx;
+
+        if (~(dx < dy)) {
+            // Horizontal-dominant line (dx >= dy)
+            let step = 0;
+            while (~(step > dx)) {
+                do Screen.drawPixel(x, y);
+                if (~(diff < 0)) {
+                    let y = y + sy;
+                    let diff = diff - twoDx;
+                }
+                let x = x + sx;
+                let diff = diff + twoDy;
+                let step = step + 1;
+            }
+        } else {
+            // Vertical-dominant line (dy > dx)
+            let step = 0;
+            while (~(step > dy)) {
+                do Screen.drawPixel(x, y);
+                if (~(diff < 0)) {
+                    let x = x + sx;
+                    let diff = diff - twoDy;
+                }
+                let y = y + sy;
+                let diff = diff + twoDx;
+                let step = step + 1;
+            }
+        }
+
+        return;
+    }
+
+    /** Draws a filled rectangle whose top left corner is (x1, y1)
+     *  and bottom right corner is (x2,y2), using the current color. */
+    function void drawRectangle(int x1, int y1, int x2, int y2) {
+        var int y;
+        let y = y1;
+        while (~(y > y2)) {
+            do Screen.drawLine(x1, y, x2, y);
+            let y = y + 1;
+        }
+        return;
+    }
+
+    /** Draws a filled circle of radius r<=181 around (x,y), using the current color. */
+    function void drawCircle(int x, int y, int r) {
+        var int dy, rSq, dx, rowY;
+
+        if ((r < 0) | (r > 181)) {
+            return;
+        }
+
+        let rSq = r * r;
+        let dy = -r;
+
+        while (~(dy > r)) {
+            let dx = Math.sqrt(rSq - (dy * dy));
+            let rowY = y + dy;
+            do Screen.drawLine(x - dx, rowY, x + dx, rowY);
+            let dy = dy + 1;
+        }
+
+        return;
+    }
+}

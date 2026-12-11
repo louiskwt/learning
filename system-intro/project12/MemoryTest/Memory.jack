@@ -1,0 +1,85 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/12/Memory.jack
+/**
+ * This library provides two services: direct access to the computer's main
+ * memory (RAM), and allocation and recycling of memory blocks. The Hack RAM
+ * consists of 32,768 words, each holding a 16-bit binary number.
+ */ 
+class Memory {
+
+    static Array ram;
+    static int freeList;
+
+    /** Initializes the class. */
+    function void init() {
+        let ram = 0;
+        let freeList = 2048;
+        let ram[freeList] = 0; // next
+        let ram[freeList + 1] = 14336; // length (16384 - 2048)
+        return;
+    }
+
+    /** Returns the RAM value at the given address. */
+    function int peek(int address) {
+        return ram[address];
+    }
+
+    /** Sets the RAM value at the given address to the given value. */
+    function void poke(int address, int value) {
+        let ram[address] = value;
+        return;
+    }
+
+    /** Finds an available RAM block of the given size and returns
+     *  a reference to its base address. */
+    function Array alloc(int size) {
+        var int prev, curr, needed, segLen, blockAddr;
+        
+        if (~(size > 0)) {
+            return 0;
+        }
+
+        let needed = size + 1;
+        let prev = 0;
+        let curr = freeList;
+
+        while (~(curr = 0)) {
+            let segLen = ram[curr + 1];
+
+            if (~(segLen < (needed + 2))) {
+                let blockAddr = curr + segLen - needed;
+                let ram[curr + 1] = segLen - needed;
+                let ram[blockAddr] = needed;
+                return blockAddr + 1;
+            }
+
+            if (segLen = needed) {
+                if (prev = 0) {
+                    let freeList = ram[curr];
+                } else {
+                    let ram[prev] = ram[curr];
+                }
+                let ram[curr] = needed;
+                return curr + 1;
+            }
+            let prev = curr;
+            let curr = ram[curr];
+        }
+
+        return 0;
+    }
+
+    /** De-allocates the given object (cast as an array) by making
+     *  it available for future allocations. */
+    function void deAlloc(Array o) {
+        var int blockAddr, len;
+        let blockAddr = o - 1;
+        let len = ram[blockAddr];
+        let ram[blockAddr] = freeList;
+        let ram[blockAddr + 1] = len;
+        let freeList = blockAddr;
+        return;
+    }    
+}
