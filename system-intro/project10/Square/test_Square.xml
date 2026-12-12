@@ -6,14 +6,17 @@
     <keyword> field </keyword>
     <keyword> int </keyword>
     <identifier> x </identifier>
+    <symInfo> name=x kind=field type=int index=0 </symInfo>
     <symbol> , </symbol>
     <identifier> y </identifier>
+    <symInfo> name=y kind=field type=int index=1 </symInfo>
     <symbol> ; </symbol>
   </classVarDec>
   <classVarDec>
     <keyword> field </keyword>
     <keyword> int </keyword>
     <identifier> size </identifier>
+    <symInfo> name=size kind=field type=int index=2 </symInfo>
     <symbol> ; </symbol>
   </classVarDec>
   <subroutineDec>
@@ -24,12 +27,15 @@
     <parameterList>
       <keyword> int </keyword>
       <identifier> Ax </identifier>
+      <symInfo> name=Ax kind=arg type=int index=0 </symInfo>
       <symbol> , </symbol>
       <keyword> int </keyword>
       <identifier> Ay </identifier>
+      <symInfo> name=Ay kind=arg type=int index=1 </symInfo>
       <symbol> , </symbol>
       <keyword> int </keyword>
       <identifier> Asize </identifier>
+      <symInfo> name=Asize kind=arg type=int index=2 </symInfo>
     </parameterList>
     <symbol> ) </symbol>
     <subroutineBody>
@@ -38,10 +44,12 @@
         <letStatement>
           <keyword> let </keyword>
           <identifier> x </identifier>
+          <symInfo> name=x kind=field type=int index=0 </symInfo>
           <symbol> = </symbol>
           <expression>
             <term>
               <identifier> Ax </identifier>
+              <symInfo> name=Ax kind=arg type=int index=0 </symInfo>
             </term>
           </expression>
           <symbol> ; </symbol>
@@ -49,10 +57,12 @@
         <letStatement>
           <keyword> let </keyword>
           <identifier> y </identifier>
+          <symInfo> name=y kind=field type=int index=1 </symInfo>
           <symbol> = </symbol>
           <expression>
             <term>
               <identifier> Ay </identifier>
+              <symInfo> name=Ay kind=arg type=int index=1 </symInfo>
             </term>
           </expression>
           <symbol> ; </symbol>
@@ -60,10 +70,12 @@
         <letStatement>
           <keyword> let </keyword>
           <identifier> size </identifier>
+          <symInfo> name=size kind=field type=int index=2 </symInfo>
           <symbol> = </symbol>
           <expression>
             <term>
               <identifier> Asize </identifier>
+              <symInfo> name=Asize kind=arg type=int index=2 </symInfo>
             </term>
           </expression>
           <symbol> ; </symbol>
@@ -162,32 +174,38 @@
             <expression>
               <term>
                 <identifier> x </identifier>
+                <symInfo> name=x kind=field type=int index=0 </symInfo>
               </term>
             </expression>
             <symbol> , </symbol>
             <expression>
               <term>
                 <identifier> y </identifier>
+                <symInfo> name=y kind=field type=int index=1 </symInfo>
               </term>
             </expression>
             <symbol> , </symbol>
             <expression>
               <term>
                 <identifier> x </identifier>
+                <symInfo> name=x kind=field type=int index=0 </symInfo>
               </term>
               <symbol> + </symbol>
               <term>
                 <identifier> size </identifier>
+                <symInfo> name=size kind=field type=int index=2 </symInfo>
               </term>
             </expression>
             <symbol> , </symbol>
             <expression>
               <term>
                 <identifier> y </identifier>
+                <symInfo> name=y kind=field type=int index=1 </symInfo>
               </term>
               <symbol> + </symbol>
               <term>
                 <identifier> size </identifier>
+                <symInfo> name=size kind=field type=int index=2 </symInfo>
               </term>
             </expression>
           </expressionList>
@@ -239,32 +257,38 @@
             <expression>
               <term>
                 <identifier> x </identifier>
+                <symInfo> name=x kind=field type=int index=0 </symInfo>
               </term>
             </expression>
             <symbol> , </symbol>
             <expression>
               <term>
                 <identifier> y </identifier>
+                <symInfo> name=y kind=field type=int index=1 </symInfo>
               </term>
             </expression>
             <symbol> , </symbol>
             <expression>
               <term>
                 <identifier> x </identifier>
+                <symInfo> name=x kind=field type=int index=0 </symInfo>
               </term>
               <symbol> + </symbol>
               <term>
                 <identifier> size </identifier>
+                <symInfo> name=size kind=field type=int index=2 </symInfo>
               </term>
             </expression>
             <symbol> , </symbol>
             <expression>
               <term>
                 <identifier> y </identifier>
+                <symInfo> name=y kind=field type=int index=1 </symInfo>
               </term>
               <symbol> + </symbol>
               <term>
                 <identifier> size </identifier>
+                <symInfo> name=size kind=field type=int index=2 </symInfo>
               </term>
             </expression>
           </expressionList>
@@ -302,10 +326,12 @@
                   <expression>
                     <term>
                       <identifier> y </identifier>
+                      <symInfo> name=y kind=field type=int index=1 </symInfo>
                     </term>
                     <symbol> + </symbol>
                     <term>
                       <identifier> size </identifier>
+                      <symInfo> name=size kind=field type=int index=2 </symInfo>
                     </term>
                   </expression>
                   <symbol> ) </symbol>
@@ -326,10 +352,12 @@
                   <expression>
                     <term>
                       <identifier> x </identifier>
+                      <symInfo> name=x kind=field type=int index=0 </symInfo>
                     </term>
                     <symbol> + </symbol>
                     <term>
                       <identifier> size </identifier>
+                      <symInfo> name=size kind=field type=int index=2 </symInfo>
                     </term>
                   </expression>
                   <symbol> ) </symbol>
@@ -357,10 +385,12 @@
             <letStatement>
               <keyword> let </keyword>
               <identifier> size </identifier>
+              <symInfo> name=size kind=field type=int index=2 </symInfo>
               <symbol> = </symbol>
               <expression>
                 <term>
                   <identifier> size </identifier>
+                  <symInfo> name=size kind=field type=int index=2 </symInfo>
                 </term>
                 <symbol> + </symbol>
                 <term>
@@ -406,6 +436,7 @@
           <expression>
             <term>
               <identifier> size </identifier>
+              <symInfo> name=size kind=field type=int index=2 </symInfo>
             </term>
             <symbol> &gt; </symbol>
             <term>
@@ -427,10 +458,12 @@
             <letStatement>
               <keyword> let </keyword>
               <identifier> size </identifier>
+              <symInfo> name=size kind=field type=int index=2 </symInfo>
               <symbol> = </symbol>
               <expression>
                 <term>
                   <identifier> size </identifier>
+                  <symInfo> name=size kind=field type=int index=2 </symInfo>
                 </term>
                 <symbol> - </symbol>
                 <term>
@@ -476,6 +509,7 @@
           <expression>
             <term>
               <identifier> y </identifier>
+              <symInfo> name=y kind=field type=int index=1 </symInfo>
             </term>
             <symbol> &gt; </symbol>
             <term>
@@ -511,6 +545,7 @@
                 <expression>
                   <term>
                     <identifier> x </identifier>
+                    <symInfo> name=x kind=field type=int index=0 </symInfo>
                   </term>
                 </expression>
                 <symbol> , </symbol>
@@ -520,10 +555,12 @@
                     <expression>
                       <term>
                         <identifier> y </identifier>
+                        <symInfo> name=y kind=field type=int index=1 </symInfo>
                       </term>
                       <symbol> + </symbol>
                       <term>
                         <identifier> size </identifier>
+                        <symInfo> name=size kind=field type=int index=2 </symInfo>
                       </term>
                     </expression>
                     <symbol> ) </symbol>
@@ -537,20 +574,24 @@
                 <expression>
                   <term>
                     <identifier> x </identifier>
+                    <symInfo> name=x kind=field type=int index=0 </symInfo>
                   </term>
                   <symbol> + </symbol>
                   <term>
                     <identifier> size </identifier>
+                    <symInfo> name=size kind=field type=int index=2 </symInfo>
                   </term>
                 </expression>
                 <symbol> , </symbol>
                 <expression>
                   <term>
                     <identifier> y </identifier>
+                    <symInfo> name=y kind=field type=int index=1 </symInfo>
                   </term>
                   <symbol> + </symbol>
                   <term>
                     <identifier> size </identifier>
+                    <symInfo> name=size kind=field type=int index=2 </symInfo>
                   </term>
                 </expression>
               </expressionList>
@@ -560,10 +601,12 @@
             <letStatement>
               <keyword> let </keyword>
               <identifier> y </identifier>
+              <symInfo> name=y kind=field type=int index=1 </symInfo>
               <symbol> = </symbol>
               <expression>
                 <term>
                   <identifier> y </identifier>
+                  <symInfo> name=y kind=field type=int index=1 </symInfo>
                 </term>
                 <symbol> - </symbol>
                 <term>
@@ -598,28 +641,33 @@
                 <expression>
                   <term>
                     <identifier> x </identifier>
+                    <symInfo> name=x kind=field type=int index=0 </symInfo>
                   </term>
                 </expression>
                 <symbol> , </symbol>
                 <expression>
                   <term>
                     <identifier> y </identifier>
+                    <symInfo> name=y kind=field type=int index=1 </symInfo>
                   </term>
                 </expression>
                 <symbol> , </symbol>
                 <expression>
                   <term>
                     <identifier> x </identifier>
+                    <symInfo> name=x kind=field type=int index=0 </symInfo>
                   </term>
                   <symbol> + </symbol>
                   <term>
                     <identifier> size </identifier>
+                    <symInfo> name=size kind=field type=int index=2 </symInfo>
                   </term>
                 </expression>
                 <symbol> , </symbol>
                 <expression>
                   <term>
                     <identifier> y </identifier>
+                    <symInfo> name=y kind=field type=int index=1 </symInfo>
                   </term>
                   <symbol> + </symbol>
                   <term>
@@ -661,10 +709,12 @@
               <expression>
                 <term>
                   <identifier> y </identifier>
+                  <symInfo> name=y kind=field type=int index=1 </symInfo>
                 </term>
                 <symbol> + </symbol>
                 <term>
                   <identifier> size </identifier>
+                  <symInfo> name=size kind=field type=int index=2 </symInfo>
                 </term>
               </expression>
               <symbol> ) </symbol>
@@ -703,28 +753,33 @@
                 <expression>
                   <term>
                     <identifier> x </identifier>
+                    <symInfo> name=x kind=field type=int index=0 </symInfo>
                   </term>
                 </expression>
                 <symbol> , </symbol>
                 <expression>
                   <term>
                     <identifier> y </identifier>
+                    <symInfo> name=y kind=field type=int index=1 </symInfo>
                   </term>
                 </expression>
                 <symbol> , </symbol>
                 <expression>
                   <term>
                     <identifier> x </identifier>
+                    <symInfo> name=x kind=field type=int index=0 </symInfo>
                   </term>
                   <symbol> + </symbol>
                   <term>
                     <identifier> size </identifier>
+                    <symInfo> name=size kind=field type=int index=2 </symInfo>
                   </term>
                 </expression>
                 <symbol> , </symbol>
                 <expression>
                   <term>
                     <identifier> y </identifier>
+                    <symInfo> name=y kind=field type=int index=1 </symInfo>
                   </term>
                   <symbol> + </symbol>
                   <term>
@@ -738,10 +793,12 @@
             <letStatement>
               <keyword> let </keyword>
               <identifier> y </identifier>
+              <symInfo> name=y kind=field type=int index=1 </symInfo>
               <symbol> = </symbol>
               <expression>
                 <term>
                   <identifier> y </identifier>
+                  <symInfo> name=y kind=field type=int index=1 </symInfo>
                 </term>
                 <symbol> + </symbol>
                 <term>
@@ -776,6 +833,7 @@
                 <expression>
                   <term>
                     <identifier> x </identifier>
+                    <symInfo> name=x kind=field type=int index=0 </symInfo>
                   </term>
                 </expression>
                 <symbol> , </symbol>
@@ -785,10 +843,12 @@
                     <expression>
                       <term>
                         <identifier> y </identifier>
+                        <symInfo> name=y kind=field type=int index=1 </symInfo>
                       </term>
                       <symbol> + </symbol>
                       <term>
                         <identifier> size </identifier>
+                        <symInfo> name=size kind=field type=int index=2 </symInfo>
                       </term>
                     </expression>
                     <symbol> ) </symbol>
@@ -802,20 +862,24 @@
                 <expression>
                   <term>
                     <identifier> x </identifier>
+                    <symInfo> name=x kind=field type=int index=0 </symInfo>
                   </term>
                   <symbol> + </symbol>
                   <term>
                     <identifier> size </identifier>
+                    <symInfo> name=size kind=field type=int index=2 </symInfo>
                   </term>
                 </expression>
                 <symbol> , </symbol>
                 <expression>
                   <term>
                     <identifier> y </identifier>
+                    <symInfo> name=y kind=field type=int index=1 </symInfo>
                   </term>
                   <symbol> + </symbol>
                   <term>
                     <identifier> size </identifier>
+                    <symInfo> name=size kind=field type=int index=2 </symInfo>
                   </term>
                 </expression>
               </expressionList>
@@ -850,6 +914,7 @@
           <expression>
             <term>
               <identifier> x </identifier>
+              <symInfo> name=x kind=field type=int index=0 </symInfo>
             </term>
             <symbol> &gt; </symbol>
             <term>
@@ -888,10 +953,12 @@
                     <expression>
                       <term>
                         <identifier> x </identifier>
+                        <symInfo> name=x kind=field type=int index=0 </symInfo>
                       </term>
                       <symbol> + </symbol>
                       <term>
                         <identifier> size </identifier>
+                        <symInfo> name=size kind=field type=int index=2 </symInfo>
                       </term>
                     </expression>
                     <symbol> ) </symbol>
@@ -905,26 +972,31 @@
                 <expression>
                   <term>
                     <identifier> y </identifier>
+                    <symInfo> name=y kind=field type=int index=1 </symInfo>
                   </term>
                 </expression>
                 <symbol> , </symbol>
                 <expression>
                   <term>
                     <identifier> x </identifier>
+                    <symInfo> name=x kind=field type=int index=0 </symInfo>
                   </term>
                   <symbol> + </symbol>
                   <term>
                     <identifier> size </identifier>
+                    <symInfo> name=size kind=field type=int index=2 </symInfo>
                   </term>
                 </expression>
                 <symbol> , </symbol>
                 <expression>
                   <term>
                     <identifier> y </identifier>
+                    <symInfo> name=y kind=field type=int index=1 </symInfo>
                   </term>
                   <symbol> + </symbol>
                   <term>
                     <identifier> size </identifier>
+                    <symInfo> name=size kind=field type=int index=2 </symInfo>
                   </term>
                 </expression>
               </expressionList>
@@ -934,10 +1006,12 @@
             <letStatement>
               <keyword> let </keyword>
               <identifier> x </identifier>
+              <symInfo> name=x kind=field type=int index=0 </symInfo>
               <symbol> = </symbol>
               <expression>
                 <term>
                   <identifier> x </identifier>
+                  <symInfo> name=x kind=field type=int index=0 </symInfo>
                 </term>
                 <symbol> - </symbol>
                 <term>
@@ -972,18 +1046,21 @@
                 <expression>
                   <term>
                     <identifier> x </identifier>
+                    <symInfo> name=x kind=field type=int index=0 </symInfo>
                   </term>
                 </expression>
                 <symbol> , </symbol>
                 <expression>
                   <term>
                     <identifier> y </identifier>
+                    <symInfo> name=y kind=field type=int index=1 </symInfo>
                   </term>
                 </expression>
                 <symbol> , </symbol>
                 <expression>
                   <term>
                     <identifier> x </identifier>
+                    <symInfo> name=x kind=field type=int index=0 </symInfo>
                   </term>
                   <symbol> + </symbol>
                   <term>
@@ -994,10 +1071,12 @@
                 <expression>
                   <term>
                     <identifier> y </identifier>
+                    <symInfo> name=y kind=field type=int index=1 </symInfo>
                   </term>
                   <symbol> + </symbol>
                   <term>
                     <identifier> size </identifier>
+                    <symInfo> name=size kind=field type=int index=2 </symInfo>
                   </term>
                 </expression>
               </expressionList>
@@ -1035,10 +1114,12 @@
               <expression>
                 <term>
                   <identifier> x </identifier>
+                  <symInfo> name=x kind=field type=int index=0 </symInfo>
                 </term>
                 <symbol> + </symbol>
                 <term>
                   <identifier> size </identifier>
+                  <symInfo> name=size kind=field type=int index=2 </symInfo>
                 </term>
               </expression>
               <symbol> ) </symbol>
@@ -1077,18 +1158,21 @@
                 <expression>
                   <term>
                     <identifier> x </identifier>
+                    <symInfo> name=x kind=field type=int index=0 </symInfo>
                   </term>
                 </expression>
                 <symbol> , </symbol>
                 <expression>
                   <term>
                     <identifier> y </identifier>
+                    <symInfo> name=y kind=field type=int index=1 </symInfo>
                   </term>
                 </expression>
                 <symbol> , </symbol>
                 <expression>
                   <term>
                     <identifier> x </identifier>
+                    <symInfo> name=x kind=field type=int index=0 </symInfo>
                   </term>
                   <symbol> + </symbol>
                   <term>
@@ -1099,10 +1183,12 @@
                 <expression>
                   <term>
                     <identifier> y </identifier>
+                    <symInfo> name=y kind=field type=int index=1 </symInfo>
                   </term>
                   <symbol> + </symbol>
                   <term>
                     <identifier> size </identifier>
+                    <symInfo> name=size kind=field type=int index=2 </symInfo>
                   </term>
                 </expression>
               </expressionList>
@@ -1112,10 +1198,12 @@
             <letStatement>
               <keyword> let </keyword>
               <identifier> x </identifier>
+              <symInfo> name=x kind=field type=int index=0 </symInfo>
               <symbol> = </symbol>
               <expression>
                 <term>
                   <identifier> x </identifier>
+                  <symInfo> name=x kind=field type=int index=0 </symInfo>
                 </term>
                 <symbol> + </symbol>
                 <term>
@@ -1153,10 +1241,12 @@
                     <expression>
                       <term>
                         <identifier> x </identifier>
+                        <symInfo> name=x kind=field type=int index=0 </symInfo>
                       </term>
                       <symbol> + </symbol>
                       <term>
                         <identifier> size </identifier>
+                        <symInfo> name=size kind=field type=int index=2 </symInfo>
                       </term>
                     </expression>
                     <symbol> ) </symbol>
@@ -1170,26 +1260,31 @@
                 <expression>
                   <term>
                     <identifier> y </identifier>
+                    <symInfo> name=y kind=field type=int index=1 </symInfo>
                   </term>
                 </expression>
                 <symbol> , </symbol>
                 <expression>
                   <term>
                     <identifier> x </identifier>
+                    <symInfo> name=x kind=field type=int index=0 </symInfo>
                   </term>
                   <symbol> + </symbol>
                   <term>
                     <identifier> size </identifier>
+                    <symInfo> name=size kind=field type=int index=2 </symInfo>
                   </term>
                 </expression>
                 <symbol> , </symbol>
                 <expression>
                   <term>
                     <identifier> y </identifier>
+                    <symInfo> name=y kind=field type=int index=1 </symInfo>
                   </term>
                   <symbol> + </symbol>
                   <term>
                     <identifier> size </identifier>
+                    <symInfo> name=size kind=field type=int index=2 </symInfo>
                   </term>
                 </expression>
               </expressionList>

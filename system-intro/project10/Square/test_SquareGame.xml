@@ -6,12 +6,14 @@
     <keyword> field </keyword>
     <identifier> Square </identifier>
     <identifier> square </identifier>
+    <symInfo> name=square kind=field type=Square index=0 </symInfo>
     <symbol> ; </symbol>
   </classVarDec>
   <classVarDec>
     <keyword> field </keyword>
     <keyword> int </keyword>
     <identifier> direction </identifier>
+    <symInfo> name=direction kind=field type=int index=1 </symInfo>
     <symbol> ; </symbol>
   </classVarDec>
   <subroutineDec>
@@ -28,6 +30,7 @@
         <letStatement>
           <keyword> let </keyword>
           <identifier> square </identifier>
+          <symInfo> name=square kind=field type=Square index=0 </symInfo>
           <symbol> = </symbol>
           <expression>
             <term>
@@ -62,6 +65,7 @@
         <letStatement>
           <keyword> let </keyword>
           <identifier> direction </identifier>
+          <symInfo> name=direction kind=field type=int index=1 </symInfo>
           <symbol> = </symbol>
           <expression>
             <term>
@@ -146,6 +150,7 @@
           <expression>
             <term>
               <identifier> direction </identifier>
+              <symInfo> name=direction kind=field type=int index=1 </symInfo>
             </term>
             <symbol> = </symbol>
             <term>
@@ -175,6 +180,7 @@
           <expression>
             <term>
               <identifier> direction </identifier>
+              <symInfo> name=direction kind=field type=int index=1 </symInfo>
             </term>
             <symbol> = </symbol>
             <term>
@@ -204,6 +210,7 @@
           <expression>
             <term>
               <identifier> direction </identifier>
+              <symInfo> name=direction kind=field type=int index=1 </symInfo>
             </term>
             <symbol> = </symbol>
             <term>
@@ -233,6 +240,7 @@
           <expression>
             <term>
               <identifier> direction </identifier>
+              <symInfo> name=direction kind=field type=int index=1 </symInfo>
             </term>
             <symbol> = </symbol>
             <term>
@@ -294,18 +302,21 @@
         <keyword> var </keyword>
         <keyword> char </keyword>
         <identifier> key </identifier>
+        <symInfo> name=key kind=var type=char index=0 </symInfo>
         <symbol> ; </symbol>
       </varDec>
       <varDec>
         <keyword> var </keyword>
         <keyword> boolean </keyword>
         <identifier> exit </identifier>
+        <symInfo> name=exit kind=var type=boolean index=1 </symInfo>
         <symbol> ; </symbol>
       </varDec>
       <statements>
         <letStatement>
           <keyword> let </keyword>
           <identifier> exit </identifier>
+          <symInfo> name=exit kind=var type=boolean index=1 </symInfo>
           <symbol> = </symbol>
           <expression>
             <term>
@@ -322,6 +333,7 @@
               <symbol> ~ </symbol>
               <term>
                 <identifier> exit </identifier>
+                <symInfo> name=exit kind=var type=boolean index=1 </symInfo>
               </term>
             </term>
           </expression>
@@ -334,6 +346,7 @@
               <expression>
                 <term>
                   <identifier> key </identifier>
+                  <symInfo> name=key kind=var type=char index=0 </symInfo>
                 </term>
                 <symbol> = </symbol>
                 <term>
@@ -346,6 +359,7 @@
                 <letStatement>
                   <keyword> let </keyword>
                   <identifier> key </identifier>
+                  <symInfo> name=key kind=var type=char index=0 </symInfo>
                   <symbol> = </symbol>
                   <expression>
                     <term>
@@ -378,6 +392,7 @@
               <expression>
                 <term>
                   <identifier> key </identifier>
+                  <symInfo> name=key kind=var type=char index=0 </symInfo>
                 </term>
                 <symbol> = </symbol>
                 <term>
@@ -390,6 +405,7 @@
                 <letStatement>
                   <keyword> let </keyword>
                   <identifier> exit </identifier>
+                  <symInfo> name=exit kind=var type=boolean index=1 </symInfo>
                   <symbol> = </symbol>
                   <expression>
                     <term>
@@ -407,6 +423,7 @@
               <expression>
                 <term>
                   <identifier> key </identifier>
+                  <symInfo> name=key kind=var type=char index=0 </symInfo>
                 </term>
                 <symbol> = </symbol>
                 <term>
@@ -436,6 +453,7 @@
               <expression>
                 <term>
                   <identifier> key </identifier>
+                  <symInfo> name=key kind=var type=char index=0 </symInfo>
                 </term>
                 <symbol> = </symbol>
                 <term>
@@ -465,6 +483,7 @@
               <expression>
                 <term>
                   <identifier> key </identifier>
+                  <symInfo> name=key kind=var type=char index=0 </symInfo>
                 </term>
                 <symbol> = </symbol>
                 <term>
@@ -477,6 +496,7 @@
                 <letStatement>
                   <keyword> let </keyword>
                   <identifier> direction </identifier>
+                  <symInfo> name=direction kind=field type=int index=1 </symInfo>
                   <symbol> = </symbol>
                   <expression>
                     <term>
@@ -494,6 +514,7 @@
               <expression>
                 <term>
                   <identifier> key </identifier>
+                  <symInfo> name=key kind=var type=char index=0 </symInfo>
                 </term>
                 <symbol> = </symbol>
                 <term>
@@ -506,6 +527,7 @@
                 <letStatement>
                   <keyword> let </keyword>
                   <identifier> direction </identifier>
+                  <symInfo> name=direction kind=field type=int index=1 </symInfo>
                   <symbol> = </symbol>
                   <expression>
                     <term>
@@ -523,6 +545,7 @@
               <expression>
                 <term>
                   <identifier> key </identifier>
+                  <symInfo> name=key kind=var type=char index=0 </symInfo>
                 </term>
                 <symbol> = </symbol>
                 <term>
@@ -535,6 +558,7 @@
                 <letStatement>
                   <keyword> let </keyword>
                   <identifier> direction </identifier>
+                  <symInfo> name=direction kind=field type=int index=1 </symInfo>
                   <symbol> = </symbol>
                   <expression>
                     <term>
@@ -552,6 +576,7 @@
               <expression>
                 <term>
                   <identifier> key </identifier>
+                  <symInfo> name=key kind=var type=char index=0 </symInfo>
                 </term>
                 <symbol> = </symbol>
                 <term>
@@ -564,6 +589,7 @@
                 <letStatement>
                   <keyword> let </keyword>
                   <identifier> direction </identifier>
+                  <symInfo> name=direction kind=field type=int index=1 </symInfo>
                   <symbol> = </symbol>
                   <expression>
                     <term>
@@ -586,6 +612,7 @@
                     <expression>
                       <term>
                         <identifier> key </identifier>
+                        <symInfo> name=key kind=var type=char index=0 </symInfo>
                       </term>
                       <symbol> = </symbol>
                       <term>
@@ -602,6 +629,7 @@
                 <letStatement>
                   <keyword> let </keyword>
                   <identifier> key </identifier>
+                  <symInfo> name=key kind=var type=char index=0 </symInfo>
                   <symbol> = </symbol>
                   <expression>
                     <term>

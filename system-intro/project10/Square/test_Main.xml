@@ -6,6 +6,7 @@
     <keyword> static </keyword>
     <keyword> boolean </keyword>
     <identifier> test </identifier>
+    <symInfo> name=test kind=static type=boolean index=0 </symInfo>
     <symbol> ; </symbol>
   </classVarDec>
   <subroutineDec>
@@ -22,12 +23,14 @@
         <keyword> var </keyword>
         <identifier> SquareGame </identifier>
         <identifier> game </identifier>
+        <symInfo> name=game kind=var type=SquareGame index=0 </symInfo>
         <symbol> ; </symbol>
       </varDec>
       <statements>
         <letStatement>
           <keyword> let </keyword>
           <identifier> game </identifier>
+          <symInfo> name=game kind=var type=SquareGame index=0 </symInfo>
           <symbol> = </symbol>
           <expression>
             <term>
@@ -86,20 +89,24 @@
         <keyword> var </keyword>
         <keyword> int </keyword>
         <identifier> i </identifier>
+        <symInfo> name=i kind=var type=int index=0 </symInfo>
         <symbol> , </symbol>
         <identifier> j </identifier>
+        <symInfo> name=j kind=var type=int index=1 </symInfo>
         <symbol> ; </symbol>
       </varDec>
       <varDec>
         <keyword> var </keyword>
         <identifier> String </identifier>
         <identifier> s </identifier>
+        <symInfo> name=s kind=var type=String index=2 </symInfo>
         <symbol> ; </symbol>
       </varDec>
       <varDec>
         <keyword> var </keyword>
         <identifier> Array </identifier>
         <identifier> a </identifier>
+        <symInfo> name=a kind=var type=Array index=3 </symInfo>
         <symbol> ; </symbol>
       </varDec>
       <statements>
@@ -117,6 +124,7 @@
             <letStatement>
               <keyword> let </keyword>
               <identifier> s </identifier>
+              <symInfo> name=s kind=var type=String index=2 </symInfo>
               <symbol> = </symbol>
               <expression>
                 <term>
@@ -128,6 +136,7 @@
             <letStatement>
               <keyword> let </keyword>
               <identifier> s </identifier>
+              <symInfo> name=s kind=var type=String index=2 </symInfo>
               <symbol> = </symbol>
               <expression>
                 <term>
@@ -139,6 +148,7 @@
             <letStatement>
               <keyword> let </keyword>
               <identifier> a </identifier>
+              <symInfo> name=a kind=var type=Array index=3 </symInfo>
               <symbol> [ </symbol>
               <expression>
                 <term>
@@ -150,6 +160,7 @@
               <expression>
                 <term>
                   <identifier> a </identifier>
+                  <symInfo> name=a kind=var type=Array index=3 </symInfo>
                   <symbol> [ </symbol>
                   <expression>
                     <term>
@@ -169,10 +180,12 @@
             <letStatement>
               <keyword> let </keyword>
               <identifier> i </identifier>
+              <symInfo> name=i kind=var type=int index=0 </symInfo>
               <symbol> = </symbol>
               <expression>
                 <term>
                   <identifier> i </identifier>
+                  <symInfo> name=i kind=var type=int index=0 </symInfo>
                 </term>
                 <symbol> * </symbol>
                 <term>
@@ -182,6 +195,7 @@
                       <symbol> - </symbol>
                       <term>
                         <identifier> j </identifier>
+                        <symInfo> name=j kind=var type=int index=1 </symInfo>
                       </term>
                     </term>
                   </expression>
@@ -193,10 +207,12 @@
             <letStatement>
               <keyword> let </keyword>
               <identifier> j </identifier>
+              <symInfo> name=j kind=var type=int index=1 </symInfo>
               <symbol> = </symbol>
               <expression>
                 <term>
                   <identifier> j </identifier>
+                  <symInfo> name=j kind=var type=int index=1 </symInfo>
                 </term>
                 <symbol> / </symbol>
                 <term>
@@ -217,14 +233,17 @@
             <letStatement>
               <keyword> let </keyword>
               <identifier> i </identifier>
+              <symInfo> name=i kind=var type=int index=0 </symInfo>
               <symbol> = </symbol>
               <expression>
                 <term>
                   <identifier> i </identifier>
+                  <symInfo> name=i kind=var type=int index=0 </symInfo>
                 </term>
                 <symbol> | </symbol>
                 <term>
                   <identifier> j </identifier>
+                  <symInfo> name=j kind=var type=int index=1 </symInfo>
                 </term>
               </expression>
               <symbol> ; </symbol>

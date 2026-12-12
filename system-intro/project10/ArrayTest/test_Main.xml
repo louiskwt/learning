@@ -16,26 +16,31 @@
         <keyword> var </keyword>
         <identifier> Array </identifier>
         <identifier> a </identifier>
+        <symInfo> name=a kind=var type=Array index=0 </symInfo>
         <symbol> ; </symbol>
       </varDec>
       <varDec>
         <keyword> var </keyword>
         <keyword> int </keyword>
         <identifier> length </identifier>
+        <symInfo> name=length kind=var type=int index=1 </symInfo>
         <symbol> ; </symbol>
       </varDec>
       <varDec>
         <keyword> var </keyword>
         <keyword> int </keyword>
         <identifier> i </identifier>
+        <symInfo> name=i kind=var type=int index=2 </symInfo>
         <symbol> , </symbol>
         <identifier> sum </identifier>
+        <symInfo> name=sum kind=var type=int index=3 </symInfo>
         <symbol> ; </symbol>
       </varDec>
       <statements>
         <letStatement>
           <keyword> let </keyword>
           <identifier> length </identifier>
+          <symInfo> name=length kind=var type=int index=1 </symInfo>
           <symbol> = </symbol>
           <expression>
             <term>
@@ -58,6 +63,7 @@
         <letStatement>
           <keyword> let </keyword>
           <identifier> a </identifier>
+          <symInfo> name=a kind=var type=Array index=0 </symInfo>
           <symbol> = </symbol>
           <expression>
             <term>
@@ -69,6 +75,7 @@
                 <expression>
                   <term>
                     <identifier> length </identifier>
+                    <symInfo> name=length kind=var type=int index=1 </symInfo>
                   </term>
                 </expression>
               </expressionList>
@@ -80,6 +87,7 @@
         <letStatement>
           <keyword> let </keyword>
           <identifier> i </identifier>
+          <symInfo> name=i kind=var type=int index=2 </symInfo>
           <symbol> = </symbol>
           <expression>
             <term>
@@ -94,10 +102,12 @@
           <expression>
             <term>
               <identifier> i </identifier>
+              <symInfo> name=i kind=var type=int index=2 </symInfo>
             </term>
             <symbol> &lt; </symbol>
             <term>
               <identifier> length </identifier>
+              <symInfo> name=length kind=var type=int index=1 </symInfo>
             </term>
           </expression>
           <symbol> ) </symbol>
@@ -106,10 +116,12 @@
             <letStatement>
               <keyword> let </keyword>
               <identifier> a </identifier>
+              <symInfo> name=a kind=var type=Array index=0 </symInfo>
               <symbol> [ </symbol>
               <expression>
                 <term>
                   <identifier> i </identifier>
+                  <symInfo> name=i kind=var type=int index=2 </symInfo>
                 </term>
               </expression>
               <symbol> ] </symbol>
@@ -135,10 +147,12 @@
             <letStatement>
               <keyword> let </keyword>
               <identifier> i </identifier>
+              <symInfo> name=i kind=var type=int index=2 </symInfo>
               <symbol> = </symbol>
               <expression>
                 <term>
                   <identifier> i </identifier>
+                  <symInfo> name=i kind=var type=int index=2 </symInfo>
                 </term>
                 <symbol> + </symbol>
                 <term>
@@ -153,6 +167,7 @@
         <letStatement>
           <keyword> let </keyword>
           <identifier> i </identifier>
+          <symInfo> name=i kind=var type=int index=2 </symInfo>
           <symbol> = </symbol>
           <expression>
             <term>
@@ -164,6 +179,7 @@
         <letStatement>
           <keyword> let </keyword>
           <identifier> sum </identifier>
+          <symInfo> name=sum kind=var type=int index=3 </symInfo>
           <symbol> = </symbol>
           <expression>
             <term>
@@ -178,10 +194,12 @@
           <expression>
             <term>
               <identifier> i </identifier>
+              <symInfo> name=i kind=var type=int index=2 </symInfo>
             </term>
             <symbol> &lt; </symbol>
             <term>
               <identifier> length </identifier>
+              <symInfo> name=length kind=var type=int index=1 </symInfo>
             </term>
           </expression>
           <symbol> ) </symbol>
@@ -190,18 +208,22 @@
             <letStatement>
               <keyword> let </keyword>
               <identifier> sum </identifier>
+              <symInfo> name=sum kind=var type=int index=3 </symInfo>
               <symbol> = </symbol>
               <expression>
                 <term>
                   <identifier> sum </identifier>
+                  <symInfo> name=sum kind=var type=int index=3 </symInfo>
                 </term>
                 <symbol> + </symbol>
                 <term>
                   <identifier> a </identifier>
+                  <symInfo> name=a kind=var type=Array index=0 </symInfo>
                   <symbol> [ </symbol>
                   <expression>
                     <term>
                       <identifier> i </identifier>
+                      <symInfo> name=i kind=var type=int index=2 </symInfo>
                     </term>
                   </expression>
                   <symbol> ] </symbol>
@@ -212,10 +234,12 @@
             <letStatement>
               <keyword> let </keyword>
               <identifier> i </identifier>
+              <symInfo> name=i kind=var type=int index=2 </symInfo>
               <symbol> = </symbol>
               <expression>
                 <term>
                   <identifier> i </identifier>
+                  <symInfo> name=i kind=var type=int index=2 </symInfo>
                 </term>
                 <symbol> + </symbol>
                 <term>
@@ -253,10 +277,12 @@
             <expression>
               <term>
                 <identifier> sum </identifier>
+                <symInfo> name=sum kind=var type=int index=3 </symInfo>
               </term>
               <symbol> / </symbol>
               <term>
                 <identifier> length </identifier>
+                <symInfo> name=length kind=var type=int index=1 </symInfo>
               </term>
             </expression>
           </expressionList>
