@@ -6,6 +6,7 @@
 *.log
 *.aux
 
+system-intro/nand2tetris-tools/
 system-intro/project06/*.asm
 system-intro/project06/*.hack
 system-intro/project07/BasicTest/
