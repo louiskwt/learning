@@ -9,3 +9,6 @@ def bubble_sort(nums: list[int]) -> list[int]:
                 swapping = True
         end -= 1
     return nums 
+
+# O(n^2) 
+# At best (pre-sorted), it's still n
