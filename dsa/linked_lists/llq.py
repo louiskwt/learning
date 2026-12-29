@@ -1,5 +1,9 @@
 from linked_list_node import Node
 
+# It can have O(1) push and pop
+# A Queue that uses an array doesn't have O(1) pushes and pops because
+# when elements are added or removed from the first index, all the itesm need to shift
+# which takes O(n) time
 
 class LLQueue:
     def remove_from_head(self) -> Node | None:
