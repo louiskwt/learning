@@ -7,6 +7,11 @@ class LinkedList:
     def __init__(self) -> None:
         self.head = None
 
+    def add_to_head(self, node: Node) -> None:
+        node.next = self.head
+        self.head = node
+         
+
     def add_to_tail(self, node: Node) -> None:
         if self.head is None:
             self.head = node
