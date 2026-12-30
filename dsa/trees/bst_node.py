@@ -118,3 +118,17 @@ class BSTNode:
             return self.right.exists(val)
 
         return False
+
+    def height(self) -> int:
+        if self.val is None:
+            return 0
+
+        left_height, right_height = 1, 1
+
+        if isinstance(self.left, BSTNode):
+            left_height += self.left.height()
+
+        if isinstance(self.right, BSTNode):
+            right_height += self.right.height()
+
+        return max(left_height, right_height)
