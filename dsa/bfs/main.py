@@ -1,4 +1,6 @@
 class Graph:
+    # use BFS if the solution is likely very shallow in a tree-based graph
+    # use BFS for a search space of potentially infinite depth
     def breadth_first_search(self, v: str) -> list[str]:
         visited = []
         to_explore = []
