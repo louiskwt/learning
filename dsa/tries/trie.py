@@ -1,0 +1,64 @@
+from typing import Any
+
+
+class Trie:
+    def add(self, word: str) -> None:
+        current_level = self.root
+        for c in word:
+            if c not in current_level:
+                current_level[c] = {}
+            current_level = current_level[c]
+        current_level[self.end_symbol] = True
+
+
+    def exists(self, word: str) -> bool:
+        current_level = self.root
+        for c in word:
+            if c not in current_level:
+                return False
+            current_level = current_level[c]
+        return self.end_symbol in current_level
+
+    def search_level(
+        self, current_level: dict[str, Any], current_prefix: str, words: list[str]
+    ) -> list[str]:
+        if current_level is True:
+            return words
+        if self.end_symbol in current_level:
+            words.append(current_prefix)
+
+        for c in sorted(current_level.keys()):
+            extended_prefix = current_prefix + c
+            words = self.search_level(current_level[c], extended_prefix, words)
+
+        return words
+
+    def words_with_prefix(self, prefix: str) -> list[str]:
+        current_level = self.root
+
+        for c in prefix:
+            if c not in current_level:
+                return []
+            current_level = current_level[c]
+
+        return self.search_level(current_level, prefix, [])
+
+    # Big O: O(n * m) where n is the length of document and m is the depth of trie
+    def find_matches(self, document: str) -> set[str]:
+        matches = set()
+        for i in range(0, len(document)):
+            current_level = self.root
+            for j in range(i, len(document)):
+                if document[j] not in current_level:
+                    break
+                current_level = current_level[document[j]]
+
+                if self.end_symbol in current_level:
+                    matches.add(document[i:j + 1])
+        return matches
+
+    # don't touch below this line
+
+    def __init__(self) -> None:
+        self.root: dict[str, Any] = {}
+        self.end_symbol = "*"
