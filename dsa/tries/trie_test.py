@@ -243,3 +243,92 @@ def test_longest_common_prefix(words, expected_prefix):
     actual = trie.longest_common_prefix()
     print(f'Actual: "{actual}"')
     assert actual == expected_prefix
+
+run_cases6 = [
+    pytest.param(
+        [
+            "darnit",
+            "nope",
+            "bad",
+        ],
+        "This is a d@rn1t test with b@d words!",
+        {
+            "@": "a",
+            "1": "i",
+            "4": "a",
+            "!": "i",
+        },
+        [
+            "b@d",
+            "d@rn1t",
+        ],
+        id="multiple-variations",
+    ),
+    pytest.param(
+        [
+            "darn",
+            "shoot",
+            "gosh",
+        ],
+        "h3ck this fudg!ng thing",
+        {
+            "@": "a",
+            "3": "e",
+        },
+        [],
+        id="no-matches",
+    ),
+    pytest.param(
+        [
+            "dang",
+            "darn",
+            "heck",
+            "gosh",
+        ],
+        "d@ng it to h3ck",
+        {
+            "@": "a",
+            "3": "e",
+        },
+        ["d@ng", "h3ck"],
+        id="two-matches",
+    ),
+]
+
+submit_cases6 = [
+    pytest.param(
+        [
+            "darn",
+            "shoot",
+            "fudging",
+        ],
+        "sh00t, I hate this fudg!ng assignment",
+        {
+            "@": "a",
+            "3": "e",
+            "0": "o",
+            "!": "i",
+        },
+        ["sh00t", "fudg!ng"],
+        marks=pytest.mark.submit,
+        id="submit-variations",
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    ("words", "document", "variations", "expected_matches"),
+    run_cases6 + submit_cases6,
+)
+def test_advanced_find_matches(words, document, variations, expected_matches):
+    print("\n---------------------------------")
+    print("Document:")
+    print(document)
+    print(f"Variations: {variations}")
+    print(f"Expected matches: {sorted(expected_matches)}")
+    trie = Trie()
+    for word in words:
+        trie.add(word)
+    actual = sorted(trie.advanced_find_matches(document, variations))
+    print(f"Actual matches: {actual}")
+    assert actual == sorted(expected_matches)

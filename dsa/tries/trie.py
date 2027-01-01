@@ -2,6 +2,28 @@ from typing import Any
 
 
 class Trie:
+    def advanced_find_matches(
+        self, document: str, variations: dict[str, str]
+    ) -> set[str]:
+        matches = set()
+        for i in range(0, len(document)):
+            current_level = self.root
+            for j in range(i, len(document)):
+                char_to_use = document[j]
+
+                if char_to_use in variations:
+                    char_to_use = variations[char_to_use]
+
+                if char_to_use not in current_level:
+                    break
+
+                current_level = current_level[char_to_use]
+
+                if self.end_symbol in current_level:
+                    matches.add(document[i:j + 1])
+        return matches
+
+
     def longest_common_prefix(self) -> str:
         if not self.root:
             return ""
