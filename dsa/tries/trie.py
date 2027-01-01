@@ -2,6 +2,25 @@ from typing import Any
 
 
 class Trie:
+    def longest_common_prefix(self) -> str:
+        if not self.root:
+            return ""
+        else:
+            current = self.root
+            prefix = ""
+            while True:
+                children = []
+                for key in current.keys():
+                    if key is not self.end_symbol:
+                        children.append(key)
+                if self.end_symbol in current or len(children) != 1:
+                    break
+                child = children[0]
+                prefix = prefix + child
+                current = current[child]
+            return prefix
+
+
     def add(self, word: str) -> None:
         current_level = self.root
         for c in word:

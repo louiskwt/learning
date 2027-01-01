@@ -200,3 +200,46 @@ def test_find_matches(words, document, expected_matches):
     actual = sorted(trie.find_matches(document))
     print(f"Actual matches: {actual}")
     assert actual == sorted(expected_matches)
+
+
+run_cases5 = [
+    pytest.param(["Jerry", "Jess", "Jeremy"], "Je", id="names"),
+    pytest.param(["manifesto", "mantra", "management"], "man", id="man-prefix"),
+]
+
+submit_cases5 = [
+    pytest.param([], "", marks=pytest.mark.submit, id="empty-trie"),
+    pytest.param(
+        ["Cush", "Rod", "Laurel"],
+        "",
+        marks=pytest.mark.submit,
+        id="no-common-prefix",
+    ),
+    pytest.param(["money"], "money", marks=pytest.mark.submit, id="single-word"),
+    pytest.param(
+        ["dogma", "dog", "dogmatic"],
+        "dog",
+        marks=pytest.mark.submit,
+        id="complete-word-prefix",
+    ),
+    pytest.param(
+        ["contract", "conduit", "connection"],
+        "con",
+        marks=pytest.mark.submit,
+        id="con-prefix",
+    ),
+]
+
+
+@pytest.mark.parametrize(("words", "expected_prefix"), run_cases5 + submit_cases5)
+def test_longest_common_prefix(words, expected_prefix):
+    print("\n---------------------------------")
+    print("Trie:")
+    trie = Trie()
+    for word in words:
+        trie.add(word)
+    print(json.dumps(trie.root, sort_keys=True, indent=2))
+    print(f'Expected: "{expected_prefix}"')
+    actual = trie.longest_common_prefix()
+    print(f'Actual: "{actual}"')
+    assert actual == expected_prefix
